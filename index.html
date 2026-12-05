@@ -45,6 +45,14 @@ input,select{font:inherit;font-size:16px}
 .brand{display:flex;align-items:center;gap:12px;margin:0 0 14px}
 .logo{width:44px;height:44px;flex:none;border-radius:11px;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.18)}
 .top h1{font:700 26px/1 "Barlow Condensed",Inter,sans-serif;margin:0;letter-spacing:.01em}
+.help{margin-left:auto;min-height:40px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:0 14px;font-weight:600;font-size:13px}
+.help:hover{background:rgba(255,255,255,.15)}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:16px;max-width:380px;width:100%;background:rgba(0,0,0,.16);border:0;border-radius:14px;padding:10px 14px;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.lvl .lb{grid-row:span 2;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--band);display:grid;place-items:center;font:700 22px/1 "Barlow Condensed",sans-serif}
+.lvl .ln{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.lvl .ln span{font-weight:500;opacity:.85;font-size:13px;white-space:nowrap}
+.lvl .xb{height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
+.lvl .xb i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .6s}
 .top h1 small{display:block;font:500 13px/1.2 Inter,sans-serif;opacity:.85;margin-top:3px;letter-spacing:0}
 .big{display:flex;align-items:baseline;gap:8px;line-height:.9}
 .big b{font-size:clamp(76px,11vw,128px);font-weight:700}
@@ -74,10 +82,11 @@ input,select{font:inherit;font-size:16px}
 <header class="band top">
  <div class="wrap tg">
   <div>
-   <div class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FF4D1C"/><rect x="16" y="16" width="68" height="68" rx="16" fill="#fff"/><path d="M27 60 A23 23 0 0 1 73 60 Z" fill="#14161A"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="36.8" y1="53.2" x2="31.7" y2="51.3"/><line x1="36.9" y1="48.0" x2="34.5" y2="46.1"/><line x1="42.0" y1="46.5" x2="38.8" y2="42.0"/><line x1="45.0" y1="42.3" x2="44.1" y2="39.4"/><line x1="50.0" y1="44.0" x2="50.0" y2="38.5"/><line x1="55.0" y1="42.3" x2="55.9" y2="39.4"/><line x1="58.0" y1="46.5" x2="61.2" y2="42.0"/><line x1="63.1" y1="48.0" x2="65.5" y2="46.1"/><line x1="63.2" y1="53.2" x2="68.3" y2="51.3"/></g><line x1="50" y1="58" x2="39.1" y2="42.4" stroke="#FF4D1C" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="58" r="4" fill="#FF4D1C"/><rect x="34" y="68" width="32" height="5" rx="2.5" fill="#14161A" opacity=".18"/></svg><h1>Trendline<small>Daily weigh-in</small></h1></div>
+   <div class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FF4D1C"/><rect x="16" y="16" width="68" height="68" rx="16" fill="#fff"/><path d="M27 60 A23 23 0 0 1 73 60 Z" fill="#14161A"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="36.8" y1="53.2" x2="31.7" y2="51.3"/><line x1="36.9" y1="48.0" x2="34.5" y2="46.1"/><line x1="42.0" y1="46.5" x2="38.8" y2="42.0"/><line x1="45.0" y1="42.3" x2="44.1" y2="39.4"/><line x1="50.0" y1="44.0" x2="50.0" y2="38.5"/><line x1="55.0" y1="42.3" x2="55.9" y2="39.4"/><line x1="58.0" y1="46.5" x2="61.2" y2="42.0"/><line x1="63.1" y1="48.0" x2="65.5" y2="46.1"/><line x1="63.2" y1="53.2" x2="68.3" y2="51.3"/></g><line x1="50" y1="58" x2="39.1" y2="42.4" stroke="#FF4D1C" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="58" r="4" fill="#FF4D1C"/><rect x="34" y="68" width="32" height="5" rx="2.5" fill="#14161A" opacity=".18"/></svg><h1>Trendline<small>Daily weigh-in</small></h1><button class="help" id="helpB" type="button">How it works</button></div>
    <div class="big num"><b id="bigW">—</b><span id="bigU">lb</span></div>
    <p class="sub" id="bigSub">Trend weight</p>
    <p class="msg" id="msg">Loading your log…</p>
+   <button class="lvl" id="lvl" type="button" aria-label="Your level"></button>
   </div>
   <form class="log" id="logF" autocomplete="off">
    <label for="wIn" id="wLab">Today's weigh-in</label>
@@ -120,6 +129,32 @@ svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
  </div>
  <div class="fig" id="fig"><svg id="cv" role="img" aria-label="Weight chart"></svg><div class="tip" id="tip"></div></div>
  <div class="legend"><span><i style="background:var(--acc)"></i>Trend (smoothed)</span><span><i style="background:var(--mut);width:6px;height:6px;border-radius:50%"></i>Daily weigh-in</span><span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></i>Goal</span></div>
+</section>
+
+<style>
+.gm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.qc{background:var(--panel);border-radius:16px;padding:18px}
+.qc+.qc{margin-top:12px}
+.qc h3{margin:0 0 2px;font:600 20px/1.1 "Barlow Condensed",Inter,sans-serif}
+.qc p{margin:0;color:var(--mut);font-size:14px}
+.qd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 8px}
+.qd div{aspect-ratio:1;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mut);border:1.5px solid var(--line)}
+.qd .y{background:var(--acc);border-color:var(--acc);color:#fff}
+.qd .t{border-color:var(--ink);color:var(--ink)}
+.xr{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.xr:last-child{border:0}.xr b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:12px}
+.bg{display:grid;justify-items:center;text-align:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--panel)}
+.bg .md{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 18px/1 "Barlow Condensed",sans-serif;background:var(--acc);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 0 3px var(--soft)}
+.bg b{font-size:13px;line-height:1.2}
+.bg small{font-size:12px;color:var(--mut);line-height:1.3}
+.bg.lk .md{background:var(--line);color:var(--mut);box-shadow:none}
+.bg.lk b{color:var(--mut)}
+@media(max-width:760px){.gm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wrap" id="gameS" style="padding-top:20px">
+ <h2>Level up</h2><p class="lede" id="gSub">Earn XP for every weigh-in, streak and milestone.</p>
+ <div class="gm"><div><div class="qc" id="quest"></div><div class="qc" id="xpHow"></div></div><div><div class="bd" id="badges"></div></div></div>
 </section>
 
 <style>
@@ -232,6 +267,26 @@ td.note-c{color:var(--mut);max-width:24ch;overflow-wrap:anywhere}
   <p class="foot" id="store">Your log is saved on this device only. Download a backup now and then, and use Restore to move it to another phone or browser.</p>
  </div>
 </section>
+<style>
+.tut{position:fixed;inset:0;background:rgba(10,10,12,.55);display:none;place-items:center;padding:16px;z-index:20}
+.tut.on{display:grid}
+.tc{background:var(--bg);color:var(--ink);border-radius:20px;width:min(440px,100%);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ti{background:var(--band);height:170px;display:grid;place-items:center}
+.ti svg{width:220px;height:140px}
+.tb{padding:20px 22px 18px}
+.tb h3{margin:0 0 8px;font:700 28px/1.05 "Barlow Condensed",Inter,sans-serif}
+.tb p{margin:0;font-size:15.5px;min-height:5.2em}
+.tf{display:flex;align-items:center;gap:10px;margin-top:16px}
+.dots{display:flex;gap:6px;margin-right:auto}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .2s}
+.dots i.on{width:20px;background:var(--acc)}
+.tf button{min-height:44px;border-radius:10px;padding:0 16px;font-weight:600;font-size:15px}
+.tn{border:0;background:var(--ink);color:var(--bg)}
+.tk{border:1px solid var(--line);background:transparent;color:var(--ink)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+</style>
+<div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tH"><div class="tc"><div class="ti" id="tI"></div><div class="tb"><h3 id="tH"></h3><p id="tP"></p><div class="tf"><div class="dots" id="tD"></div><button class="tk" id="tBk" type="button">Skip</button><button class="tn" id="tNx" type="button">Next</button></div></div></div></div>
+<canvas id="cf" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tBtn" hidden>Undo</button></div>
 
 <script>
@@ -313,7 +368,7 @@ function render(){
   ['Weekly pace',c.rate==null?'—':sg(disp(c.rate*7)),c.rate==null?'needs 1 week':u+' per week',c.rate!=null&&c.rate*c.dir>0],
   ['Streak',String(c.streak),c.streak===1?'day · best '+c.best:'days · best '+c.best]];
  $('strip').innerHTML=tiles.map(t=>`<div class="st"><small>${t[0]}</small><b class="num${t[3]?' to':''}">${esc(t[1])}</b><em>${esc(t[2])}</em></div>`).join('');
- drawChart();bmiSec(c);heat(c);weeks(c);miles(c);hist(c);
+ drawChart();game(c);bmiSec(c);heat(c);weeks(c);miles(c);hist(c);
 }
 
 /* BMI */
@@ -442,7 +497,6 @@ function persist(){
 }
 function loadBody(b){st.entries=Array.isArray(b.entries)?b.entries.filter(p=>p&&typeof p.d==='string'&&typeof p.w==='number'):[];st.settings={unit:'lb',goal:null,heightIn:null,...(b.settings||{})};st.saved=!!b.saved;st.sample=!st.entries.length;fillSet();render()}
 function useLocal(){st.store='local';try{const b=JSON.parse(localStorage.getItem('wt-log')||'null');if(b){loadBody(b);return}}catch(e){}render()}
-useLocal();
 
 /* logging */
 $('dIn').value=today();$('dIn').max=today();
@@ -452,13 +506,13 @@ function syncLab(){const d=$('dIn').value||today();$('wLab').textContent=d===tod
 $('logF').addEventListener('submit',e=>{e.preventDefault();
  const v=parseFloat($('wIn').value),d=$('dIn').value||today();if(!(v>20&&v<1000)){$('hint').textContent='Enter a weight to log.';return}
  if(st.sample){st.sample=false;st.entries=[];if(!st.saved){st.settings={...st.settings,unit:U()}}}
- const before=calc();const lb=+fromD(v).toFixed(2),n=$('nIn').value.trim().slice(0,80);
+ const before=calc(),gb=gstate(before);const lb=+fromD(v).toFixed(2),n=$('nIn').value.trim().slice(0,80);
  const i=st.entries.findIndex(p=>p.d===d);const rec={d,w:lb};if(n)rec.n=n;if(i>=0)st.entries[i]=rec;else st.entries.push(rec);st.entries.sort((a,b)=>a.d<b.d?-1:1);
  persist();render();
  const c=calc();let m='Logged '+f1(v)+' '+U()+'.';
  if(before.n&&c.dir*(lb-(c.dir<0?before.low:before.high))>0)m='New '+(c.dir<0?'low':'high')+'! '+f1(v)+' '+U()+'.';
  else if(c.streak>1&&d===today())m+=' '+c.streak+'-day streak.';
- toast(m);$('hint').textContent='';$('wIn').value='';$('nIn').value='';delete $('dIn').dataset.touched;$('dIn').value=today();syncLab();
+ celebrate(gb,gstate(c),m);$('hint').textContent='';$('wIn').value='';$('nIn').value='';delete $('dIn').dataset.touched;$('dIn').value=today();syncLab();
 });
 $('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(st.sample){toast('That’s sample data — it disappears when you log your first weigh-in.');return}
@@ -488,7 +542,103 @@ $('upI').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)ret
  if(!n){toast('No weigh-ins found in that file.');return}
  st.entries=[...map.values()].sort((a,b)=>a.d<b.d?-1:1);st.sample=false;persist();render();toast('Restored '+n+' weigh-ins.')});
 
-fillSet();render();
+
+/* ---------- game ---------- */
+const TITLES=['Rookie','Starter','Regular','Committed','Grinder','Locked In','Iron','Steel','Titan','Legend'];
+const need=L=>25*(L-1)*(L+2);
+const lvlOf=xp=>{let L=1;while(xp>=need(L+1))L++;return L};
+const title=L=>L<=10?TITLES[L-1]:'Legend '+['II','III','IV','V','VI','VII','VIII','IX','X'][Math.min(L-11,8)];
+const monOf=d=>{const t=pd(d);return add(d,-((t.getDay()+6)%7))};
+function gstate(c){
+ const g={xp:0,parts:{log:0,streak:0,week:0,mile:0,goal:0},un:new Set(),perfect:0,toward:0,gap:false,notes:0};
+ if(!c.n){g.level=1;return g}
+ let run=0;c.e.forEach((p,i)=>{run=i&&dd(c.e[i-1].d,p.d)===1?run+1:1;g.parts.log+=10;g.parts.streak+=2*Math.min(run-1,10);if(i&&dd(c.e[i-1].d,p.d)>=4)g.gap=true;if(p.n)g.notes++});
+ const wk=new Map();c.e.forEach(p=>{const m=monOf(p.d);wk.set(m,(wk.get(m)||0)+1)});
+ wk.forEach(v=>{if(v>=7)g.perfect++});g.parts.week=g.perfect*50;
+ const best=c.dir<0?Math.min(...c.tr):Math.max(...c.tr);g.toward=Math.max(0,(best-c.start)*c.dir);
+ g.parts.mile=Math.floor(g.toward/5)*40;
+ g.goalHit=c.goal!=null&&(best-c.goal)*c.dir>=0;if(g.goalHit)g.parts.goal=200;
+ g.xp=Object.values(g.parts).reduce((a,b)=>a+b,0);g.level=lvlOf(g.xp);
+ const u=U(),steps=u==='kg'?[2,5,10]:[5,10,20],tw=disp(g.toward);
+ const pace=c.rate!=null?Math.abs(c.rate*7):null,okPace=c.rate!=null&&c.rate*c.dir>0&&pace>=.5&&pace<=2&&c.n>=14;
+ g.list=[
+  ['first','1st','First step','Log your first weigh-in',c.n>=1],
+  ['s3','3','Hat trick','3-day streak',c.best>=3],
+  ['s7','7','Week warrior','7-day streak',c.best>=7],
+  ['s14','14','Fortnight','14-day streak',c.best>=14],
+  ['s30','30','Iron month','30-day streak',c.best>=30],
+  ['pw','7/7','Perfect week','Log every day Mon–Sun',g.perfect>=1],
+  ['n50','50','Half century','50 weigh-ins',c.n>=50],
+  ['n100','100','Century','100 weigh-ins',c.n>=100],
+  ['m1',String(steps[0]),steps[0]+' '+u+' closer','Trend moves '+steps[0]+' '+u+' toward goal',tw>=steps[0]],
+  ['m2',String(steps[1]),steps[1]+' '+u+' closer','Trend moves '+steps[1]+' '+u+' toward goal',tw>=steps[1]],
+  ['m3',String(steps[2]),steps[2]+' '+u+' closer','Trend moves '+steps[2]+' '+u+' toward goal',tw>=steps[2]],
+  ['half','½','Halfway','Halfway to your goal',c.pct!=null&&c.pct>=.5],
+  ['goal','GOAL','Goal crusher','Reach your goal weight',!!g.goalHit],
+  ['pace','PACE','Steady pace','Lose or gain 0.5–2 lb a week over a month',okPace],
+  ['bmi','BMI','Healthy zone','Trend BMI under 25',c.bmi!=null&&c.bmi<25],
+  ['back','BACK','Comeback','Log again after a 3+ day break',g.gap],
+  ['note','NOTE','Journaler','Add notes to 10 weigh-ins',g.notes>=10]];
+ g.list.forEach(b=>{if(b[4])g.un.add(b[0])});
+ return g;
+}
+function game(c){
+ const g=gstate(c),L=g.level,lo=need(L),hi=need(L+1),pc=(g.xp-lo)/(hi-lo)*100;
+ $('lvl').innerHTML=`<span class="lb">${L}</span><span class="ln">${title(L)}<span>${g.xp.toLocaleString()} XP</span></span><span class="xb"><i style="width:${pc.toFixed(1)}%"></i></span>`;
+ $('lvl').title=`${hi-g.xp} XP to level ${L+1}`;
+ $('gSub').textContent=`Level ${L} · ${title(L)} · ${(hi-g.xp).toLocaleString()} XP to level ${L+1} (${title(L+1)}) · ${g.un.size} of ${g.list.length} badges`;
+ const mon=monOf(today()),has=c.has,D=['M','T','W','T','F','S','S'];let got=0;
+ const cells=D.map((l,i)=>{const d=add(mon,i),y=has.has(d);if(y)got++;return `<div class="${y?'y':''}${d===today()?' t':''}">${l}</div>`}).join('');
+ const goal=5,done=got>=goal;
+ $('quest').innerHTML=`<h3>Weekly quest</h3><p>${got>=7?'Perfect week! +50 XP banked.':done?`Quest complete. Log all 7 for a perfect week (+50 XP).`:`Weigh in ${goal} days this week — ${goal-got} to go.`}</p><div class="qd">${cells}</div><div class="xb" style="height:10px;border-radius:5px;background:var(--bg);overflow:hidden;border:1px solid var(--line)"><i style="display:block;height:100%;width:${Math.min(100,got/goal*100)}%;background:var(--acc)"></i></div>`;
+ const P=g.parts;
+ $('xpHow').innerHTML=`<h3>How you earn XP</h3><p style="margin-bottom:8px">Points reward showing up, not crash dieting.</p>
+  <div class="xr"><span>Each weigh-in · +10</span><b>${P.log}</b></div><div class="xr"><span>Streak bonus · +2 per day in a row (max +20)</span><b>${P.streak}</b></div>
+  <div class="xr"><span>Perfect week · +50</span><b>${P.week}</b></div><div class="xr"><span>Every 5 lb toward goal · +40</span><b>${P.mile}</b></div><div class="xr"><span>Goal reached · +200</span><b>${P.goal}</b></div>`;
+ $('badges').innerHTML=g.list.map(b=>`<div class="bg${b[4]?'':' lk'}" title="${esc(b[3])}"><span class="md"${b[1].length>3?' style="font-size:15px"':''}>${esc(b[1])}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div>`).join('');
+}
+$('lvl').addEventListener('click',()=>$('gameS').scrollIntoView({behavior:'smooth'}));
+function celebrate(a,b,m){
+ const nb=b.list.filter(x=>x[4]&&!a.un.has(x[0])),gain=b.xp-a.xp;
+ if(b.level>a.level){toast(`Level up! You're level ${b.level} · ${title(b.level)}.`);confetti()}
+ else if(nb.length){toast(`Badge unlocked: ${nb[0][2]}${nb.length>1?' +'+(nb.length-1)+' more':''}. +${gain} XP`);confetti()}
+ else toast(m+(gain>0?` +${gain} XP`:''));
+}
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const cv=$('cf'),x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,cols=['#ff4d1c','#14161a','#ffffff','#ffb199','#ffd23f'];
+ const ps=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[Math.random()*5|0],a:Math.random()*6}));
+ let t=0;const step=()=>{x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<90)requestAnimationFrame(step);else x.clearRect(0,0,W,H)};step();
+}
+
+/* ---------- tutorial ---------- */
+const IL={
+ scale:'<svg viewBox="0 0 220 140"><rect x="60" y="20" width="100" height="100" rx="24" fill="#fff"/><path d="M78 86a32 32 0 0 1 64 0z" fill="#14161a"/><line x1="110" y1="84" x2="94" y2="62" stroke="#ff4d1c" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="84" r="5" fill="#ff4d1c"/><rect x="88" y="98" width="44" height="6" rx="3" fill="#14161a" opacity=".2"/></svg>',
+ log:'<svg viewBox="0 0 220 140"><rect x="30" y="28" width="160" height="46" rx="10" fill="#fff"/><text x="46" y="62" style="font:700 30px Barlow Condensed,sans-serif;fill:#14161a;stroke:none">198.4</text><text x="168" y="58" style="font:600 14px Inter,sans-serif;fill:#62666d;stroke:none">lb</text><rect x="30" y="84" width="160" height="34" rx="9" fill="#14161a"/><text x="110" y="106" text-anchor="middle" style="font:600 14px Inter,sans-serif;fill:#fff;stroke:none">Log weight</text></svg>',
+ trend:'<svg viewBox="0 0 220 140"><g fill="#fff" opacity=".55">'+[[24,40],[44,30],[62,52],[80,44],[98,66],[116,58],[134,80],[152,72],[170,96],[190,90]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')+'</g><path d="M22 36C60 40 80 52 110 62S160 84 196 92" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><line x1="16" y1="118" x2="204" y2="118" stroke="#14161a" stroke-width="3" stroke-dasharray="7 5"/></svg>',
+ goal:'<svg viewBox="0 0 220 140"><circle cx="110" cy="70" r="48" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="14"/><circle cx="110" cy="70" r="48" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="211 302" transform="rotate(-90 110 70)"/><text x="110" y="80" text-anchor="middle" style="font:700 30px Barlow Condensed,sans-serif;fill:#fff;stroke:none">70%</text></svg>',
+ xp:'<svg viewBox="0 0 220 140"><circle cx="62" cy="62" r="34" fill="#fff"/><text x="62" y="74" text-anchor="middle" style="font:700 34px Barlow Condensed,sans-serif;fill:#ff4d1c;stroke:none">5</text><rect x="108" y="44" width="84" height="12" rx="6" fill="rgba(255,255,255,.3)"/><rect x="108" y="44" width="56" height="12" rx="6" fill="#fff"/>'+[0,1,2].map(i=>`<circle cx="${124+i*28}" cy="92" r="11" fill="${i<2?'#14161a':'rgba(255,255,255,.35)'}"/>`).join('')+'<text x="62" y="122" text-anchor="middle" style="font:600 13px Inter,sans-serif;fill:#fff;stroke:none">Level up</text></svg>',
+ save:'<svg viewBox="0 0 220 140"><path d="M70 96v18h80V96" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="110" y1="24" x2="110" y2="90" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M88 70l22 22 22-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const TUT=[
+ ['scale','Welcome to Trendline','A daily weigh-in tracker that shows where your weight is really heading, keeps you honest with streaks, and turns consistency into a game.'],
+ ['log','Weigh in every morning','Same time, same conditions: after the bathroom, before food or drink. Type the number in the box at the top and tap Log weight. Logged the wrong number? Log the same date again or tap Edit in History.'],
+ ['trend','Watch the trend, not the scale','Daily weight swings 1–4 lb from water, salt and food. The orange line smooths that noise out. The big number up top is your trend weight — that’s the one that matters.'],
+ ['goal','Set your goal and height','Down in Goal and settings. You’ll get a progress ring, your projected finish date, milestones every 5 lb, and your BMI with a healthy weight range for your height.'],
+ ['xp','Earn XP and badges','+10 XP per weigh-in, streak bonuses, +50 for a perfect week, +40 for every 5 lb toward your goal. Level up from Rookie to Legend and collect all the badges.']];
+if($('dlB'))TUT.push(['save','Back up now and then','Your log lives on this device. Tap Download backup in settings once in a while, and use Restore backup to move to a new phone.']);
+let ti=0;
+function tShow(){const t=TUT[ti];$('tI').innerHTML=IL[t[0]];$('tH').textContent=t[1];$('tP').textContent=t[2];$('tD').innerHTML=TUT.map((_,i)=>`<i class="${i===ti?'on':''}"></i>`).join('');$('tNx').textContent=ti===TUT.length-1?'Let’s go':'Next';$('tBk').textContent=ti?'Back':'Skip'}
+function tOpen(){ti=0;tShow();$('tut').classList.add('on');$('tNx').focus()}
+function tClose(){$('tut').classList.remove('on');try{localStorage.setItem('tl-tut-v1','1')}catch(e){}}
+$('tNx').onclick=()=>{if(ti<TUT.length-1){ti++;tShow()}else tClose()};
+$('tBk').onclick=()=>{if(ti){ti--;tShow()}else tClose()};
+$('tut').addEventListener('click',e=>{if(e.target===$('tut'))tClose()});
+document.addEventListener('keydown',e=>{if(!$('tut').classList.contains('on'))return;if(e.key==='Escape')tClose();if(e.key==='ArrowRight')$('tNx').click();if(e.key==='ArrowLeft'&&ti){ti--;tShow()}});
+$('helpB').onclick=tOpen;
+let seen=false;try{seen=!!localStorage.getItem('tl-tut-v1')}catch(e){}
+if(!seen)setTimeout(tOpen,400);
+
+fillSet();render();useLocal();
 }
 </script>
 </body>
